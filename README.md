@@ -2,16 +2,16 @@
 
 A VisDrone-trained YOLOv8s with **tiled inference** for detection, and a **tracker written from scratch** (numpy + scipy) designed for tiny, fast two-wheelers filmed at a low framerate.
 
-**Video:** `data/input_720p10.mp4`, 35.9 s, 1280×720 @ 10 FPS (359 frames). Source: Pexels video 2955576, https://www.pexels.com/video/2955576/ (Pexels License, free to use). The original is 3840×2160 @ 29.97 FPS and was downsampled with `prepare_video.py`.
+**Video:** `Data/input_720p10.mp4`, 35.9 s, 1280×720 @ 10 FPS (359 frames). Source: Pexels video 2955576, https://www.pexels.com/video/2955576/ (Pexels License, free to use). The original is 3840×2160 @ 29.97 FPS and was downsampled with `prepare_video.py`.
 **Conditions in the clip:** a row of ~10 **parked motorbikes** that must be ignored, **tree canopy** occluding several roads, vehicles **entering and leaving** at all four edges, and **crossing flows** through the junction.
 
 ## Run
 ```bash
 pip install -r requirements.txt
-python prepare_video.py --src raw.mp4 --out data/input_720p10.mp4          # -> 1280x720, 10 FPS
+python prepare_video.py --src raw.mp4 --out Data/input_720p10.mp4          # -> 1280x720, 10 FPS
 python test_tracker.py                                                      # synthetic test: crossing, occlusion, parked row
-python run.py --video data/input_720p10.mp4 --out_dir outputs --weights hf:mshamrai/yolov8s-visdrone/best.pt
-# outputs/annotated.mp4 (coloured boxes + IDs = moving; grey "static" = ignored), tracks_mot.txt, stats.json
+python run.py --video Data/input_720p10.mp4 --out_dir Output --weights hf:mshamrai/yolov8s-visdrone/best.pt
+# Output/annotated.mp4 (coloured boxes + IDs = moving; grey "static" = ignored), tracks_mot.txt, stats.json
 ```
 
 ## Assumptions
