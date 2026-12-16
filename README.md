@@ -24,7 +24,7 @@ COCO YOLO11s found **0 bikes** top-down; it learned motorbikes from street level
 ## Results (Tesla T4, Colab)
 **10.9 FPS** detect + track (detector 77.7 ms, tracker 14.0 ms per frame); 31 FPS without tiling. **134** moving tracks, **24** static tracks ignored, median duration 6.4 s, 1 track < 1 s. With no ground truth, as a sanity check: ~30 bikes on screen × 35.9 s / 6.4 s ≈ 170 expected, so there is no over-segmentation.
 
-## Failures, and what I'd fix with another week
+## Known limitations
 1. **Pedestrians near the kiosk are detected as `motor`** and pass the moving tests. This is a detector error.
 2. **Tree occlusion longer than 1.5 s** creates a new ID.
 3. **End of the parked row:** a bike is occasionally labelled moving when someone walks past.
@@ -32,4 +32,4 @@ COCO YOLO11s found **0 bikes** top-down; it learned motorbikes from street level
 5. A panning drone would break both moving tests.
 
 *Fixed during development:* the first run reported impossible speeds (~180 km/h) and showed parked bikes as moving. I fixed this by tuning the gates to the scene scale and adding the pixel test.
-**Next week:** fine-tune the detector with pedestrian hard negatives (fixes 1); add appearance features for re-ID (fixes 2 and 4); label 300 frames for HOTA/IDF1.
+**If I had another week, what I would improve first:** fine-tuning the detector with pedestrian hard negatives (addresses 1), then appearance features for re-identification (addresses 2 and 4), then labelling 300 frames to measure HOTA/IDF1.
