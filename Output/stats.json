@@ -1,0 +1,19 @@
+{
+  "frames": 359,
+  "hardware": "Tesla T4",
+  "tiling": true,
+  "weights": "hf:mshamrai/yolov8s-visdrone/best.pt",
+  "throughput_fps_detect_plus_track": 10.91,
+  "throughput_fps_end_to_end": 9.18,
+  "ms_per_frame_detector": 77.7,
+  "ms_per_frame_tracker": 14.0,
+  "confident_detections": 12052,
+  "pct_detections_under_40px": 100.0,
+  "median_detection_size_px": 19.7,
+  "moving_tracks_reported": 134,
+  "stationary_tracks_ignored": 24,
+  "median_track_duration_s": 6.4,
+  "short_tracks_under_1s": 1,
+  "track_speed_px_per_frame_median": 9.7,
+  "track_speed_px_per_frame_p95": 25.0
+}
